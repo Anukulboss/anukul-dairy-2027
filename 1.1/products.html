@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Anukul Dairy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Anukul Dairy</a>
+        <div class="menu-toggle">≡</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+        if (menuToggle && nav) {
+            menuToggle.addEventListener('click', () => {
+                nav.classList.toggle('active');
+            });
+        }
+    </script>
+
+    <section class="products" id="products-section" style="padding: 40px 20px; max-width: 1200px; margin: auto;">
+        <h2>Products</h2>
+        <div id="products" class="grid"></div>
+    </section>
+
+    <footer class="footer">
+        <div>© 2026 Anukul Dairy Udhyog</div>
+        <div style="text-align:right;color:var(--muted)">Phone: +977-9844683430 • Ilam</div>
+    </footer>
+
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+    <div id="cartPanel" class="cart-panel" style="display:none"></div>
+
+<script>
+const ADMIN_PHONE = '9779844683430'; 
+let products = [];
+let cart = {}; 
+
+fetch('pro.json').then(r => r.json()).then(data => {
+  products = data;
+  renderProducts();
+  loadCartFromStorage();
+}).catch(e => {
+  console.error('Failed to load pro.json, using fallback', e);
+  products = [
+    {"id": 1, "name": "Pure Desi Ghee (1 kg)", "price": 900, "image": "ghee.jpg", "desc": "Rich aroma and authentic taste, processed from pure cow & buffalo milk."},
+    {"id": 2, "name": "Fat-Free Churpi (1 kg)", "price": 1200, "image": "churpies.png", "desc": "High-protein, traditional hard cheese snack processed to perfection."},
+   ];
+  renderProducts();
+  loadCartFromStorage();
+});
+
+function renderProducts(){
+  const el = document.getElementById('products'); 
+  if(!el) return;
+  el.innerHTML = '';
+  products.forEach(p => {
+    const div = document.createElement('div'); 
+    div.className = 'card';
+    div.innerHTML = `
+      <img src="${p.image}" alt="${p.name}" style="width:100%; height:100%; object-fit:cover; border-radius:8px; margin-bottom:12px;">
+      <h3 style="margin: 8px 0;">${p.name}</h3>
+      <p style="color:#666; font-size:14px; margin-bottom:12px;">${p.desc || ''}</p>
+      <div style="font-weight:bold; color:#27ae60; margin-bottom:12px;">Rs. ${p.price}</div>
+      <div style="display:flex; gap:8px; align-items:center; margin-top:auto">
+        <input id="q_${p.id}" class="qty-input" type="number" min="1" value="1" style="width:60px; padding:6px; border:1px solid #ccc; border-radius:4px;">
+        <button class="cta" onclick="addToCart(${p.id})" style="background:#27ae60; color:#fff; border:none; padding:8px 12px; border-radius:4px; cursor:pointer; font-weight:600;">Add to Cart</button>
+      </div>
+    `;
+    el.appendChild(div);
+  });
+}
+
+function addToCart(id){
+  const qtyInput = document.getElementById('q_' + id);
+  const q = qtyInput ? (parseInt(qtyInput.value) || 1) : 1;
+  cart[id] = (cart[id] || 0) + q;
+  saveCart(); 
+  updateCartCount();
+  showToast('Added to cart successfully!');
+}
+
+function saveCart(){ localStorage.setItem('anukul_cart', JSON.stringify(cart)); }
+function loadCartFromStorage(){ const raw = localStorage.getItem('anukul_cart'); if(raw) cart = JSON.parse(raw); updateCartCount(); }
+function updateCartCount(){ const count = Object.values(cart).reduce((s,n)=>s+n,0); const badge = document.getElementById('cart-count'); if(badge) badge.innerText = count; }
+
+function toggleCart(){
+  const panel = document.getElementById('cartPanel');
+  if(!panel) return;
+  if(panel.style.display==='none' || panel.style.display==='') { renderCart(); panel.style.display='block'; }
+  else panel.style.display='none';
+}
+
+function renderCart(){
+  const panel = document.getElementById('cartPanel'); 
+  if(!panel) return;
+  panel.innerHTML = '<h3 style="margin-top:0;">Your Cart</h3>';
+  if(Object.keys(cart).length===0){ panel.innerHTML += '<p>Cart is empty</p>'; return; }
+  let total = 0;
+  Object.entries(cart).forEach(([id,qty])=>{
+    const p = products.find(x=>x.id==id);
+    if(!p) return;
+    const lineTotal = p.price * qty; total += lineTotal;
+    const item = document.createElement('div');
+    item.style.borderTop='1px solid #eee'; item.style.padding='8px 0';
+    item.innerHTML = `<div style="display:flex;justify-content:space-between; align-items:center"><div><b>${p.name}</b><br>Rs. ${p.price} x ${qty} = Rs. ${lineTotal}</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div><button onclick="changeQty(${id}, -1)">-</button> <button onclick="changeQty(${id}, 1)">+</button></div>
+        <div style="margin-top:4px"><button onclick="removeItem(${id})" style="background:#f3f3f3;color:#333;border:none;padding:2px 6px;cursor:pointer">Delete</button></div>
+      </div></div>`;
+    panel.appendChild(item);
+  });
+  const tot = document.createElement('div'); tot.style.marginTop='10px'; tot.innerHTML=`<b>Total: Rs. ${total}</b>`;
+  panel.appendChild(tot);
+  const addr = document.createElement('textarea'); addr.placeholder='Delivery location (eg. Ward, Street, Ilam)'; addr.style.marginTop='8px'; addr.style.width='100%'; addr.style.padding='6px';
+  panel.appendChild(addr);
+  const waBtn = document.createElement('a'); waBtn.href='#'; waBtn.className='cta'; waBtn.style.display='block'; waBtn.style.textAlign='center'; waBtn.style.marginTop='10px'; waBtn.style.background='#25D366'; waBtn.style.color='#fff'; waBtn.style.padding='8px'; waBtn.style.borderRadius='4px'; waBtn.style.textDecoration='none'; waBtn.innerText='Place order on WhatsApp';
+  waBtn.onclick = function(e){ e.preventDefault(); placeWhatsAppOrder(addr.value); };
+  panel.appendChild(waBtn);
+}
+
+function changeQty(id, delta){
+  cart[id] = Math.max(0, (cart[id]||0) + delta);
+  if(cart[id]===0) delete cart[id];
+  saveCart(); renderCart(); updateCartCount();
+}
+function removeItem(id){ delete cart[id]; saveCart(); renderCart(); updateCartCount(); }
+
+function placeWhatsAppOrder(address){
+  if(Object.keys(cart).length===0){ alert('Cart is empty yrr 😅'); return; }
+  let msg = 'New order from website:%0A%0A';
+  let total = 0;
+  Object.entries(cart).forEach(([id,qty])=>{
+    const p = products.find(x=>x.id==id);
+    if(p){
+      const line = `${p.name} x ${qty} = Rs. ${p.price*qty}`;
+      msg += encodeURIComponent(line) + '%0A';
+      total += p.price*qty;
+    }
+  });
+  msg += '%0A' + encodeURIComponent('Total: Rs. ' + total) + '%0A%0A';
+  msg += encodeURIComponent('Delivery location: ' + (address || 'Not provided')) + '%0A%0A';
+  msg += encodeURIComponent('Please confirm the order.');
+  const url = 'https://wa.me/' + ADMIN_PHONE + '?text=' + msg;
+  window.open(url, '_blank');
+}
+
+function showToast(txt){
+  const t = document.createElement('div'); t.innerText = txt;
+  t.style.position='fixed'; t.style.right='20px'; t.style.bottom='100px'; t.style.padding='10px 14px'; t.style.background='#111'; t.style.color='#fff'; t.style.borderRadius='8px'; t.style.zIndex='9999';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),1800);
+}
+</script>
+</body>
+</html>

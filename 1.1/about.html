@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Anukul Dairy Udhyog</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Anukul Dairy</a>
+        <div class="menu-toggle">≡</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html" class="active">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+        if (menuToggle && nav) {
+            menuToggle.addEventListener('click', () => {
+                nav.classList.toggle('active');
+            });
+        }
+    </script>
+
+    <main class="container content-page" style="padding: 50px 20px; max-width: 800px; margin: auto;">
+        <h2>About Our Dairy Factory</h2>
+        <p>Anukul Dairy Udhyog is a leading commercial dairy processing enterprise dedicated to delivering high-quality traditional and modern dairy products. Our flagship offerings include our renowned fat-free Churpi and premium pure Ghee.</p>
+        <p>By combining traditional dairy craftsmanship with cutting-edge industrial food processing technology—such as advanced coagulation and drying systems—we ensure every batch meets rigorous hygiene, nutritional, and taste benchmarks.</p>
+<hr><hr>
+
+   
+<div class="map-wrapper">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3554.9947647373924!2d87.9370563751914!3d26.998715376596078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e5db8f3fcaac93%3A0xf15a37f57779fad3!2sAnukul%20Dairy!5e0!3m2!1sen!2snp!4v1755334409116!5m2!1sen!2snp"
+        width="100%" 
+        height="450" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+</div>
+
+    </main>
+
+    <footer class="footer">
+        <div>© 2026 Anukul Dairy Udhyog</div>
+        <div style="text-align:right;color:var(--muted)">Phone: +977-9844683430 • Ilam</div>
+    </footer>
+</body>
+</html>

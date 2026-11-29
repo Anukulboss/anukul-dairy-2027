@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anukul Dairy Udhyog - Premium Quality Churpi & Ghee</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Anukul Dairy</a>
+        <div class="menu-toggle">≡</div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+        if (menuToggle && nav) {
+            menuToggle.addEventListener('click', () => {
+                nav.classList.toggle('active');
+            });
+        }
+    </script>
+    
+    <section class="home">
+        <div class="home-content">
+            <h1>Welcome to <span>Anukul Dairy Udhyog</span></h1>
+            <h3>Pure & Fresh Dairy Products from Ilam</h3>
+            <p>Specializing in premium fat-free Churpi and traditional pure Ghee, crafted with state-of-the-art industrial processing and uncompromising quality standards.</p>
+            <a href="products.html" class="btn">Explore Products</a>
+        </div>
+        <div class="home-image">
+            <img src="main.png" alt="Anukul Dairy">
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div>© 2026 Anukul Dairy Udhyog</div>
+        <div style="text-align:right;color:var(--muted)">Phone: +977-9844683430 • Ilam</div>
+    </footer>
+</body>
+</html>

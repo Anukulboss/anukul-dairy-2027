@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "Pure Local Butter (1 kg)",
+    "price": 900,
+    "image": "ghee.jpg",
+    "desc": "Rich aroma and authentic taste, processed from pure cow & buffalo milk."
+  },
+  {
+    "id": 2,
+    "name": "Fat-Free Churpi (1 kg)",
+    "price": 1200,
+    "image": "churpies.png",
+    "desc": "High-protein, traditional hard cheese snack processed to perfection."
+  }
+ 
+]
